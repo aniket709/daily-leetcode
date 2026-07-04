@@ -1,0 +1,13 @@
+{
+  "name": "daily-leetcode-bot",
+  "version": "1.0.0",
+  "description": "Fetches LeetCode's daily challenge, solves it with an LLM, and commits the solution automatically every day.",
+  "type": "module",
+  "scripts": {
+    "run": "node scripts/run.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.1",
+    "html-to-text": "^9.0.5"
+  }
+}

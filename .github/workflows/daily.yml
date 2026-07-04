@@ -1,0 +1,45 @@
+name: Daily LeetCode Solve
+
+on:
+  schedule:
+    # 18:30 UTC = 00:00 IST (Asia/Kolkata, UTC+5:30).
+    # GitHub Actions cron always runs in UTC -- adjust this if you're in a
+    # different timezone. Scheduled runs can also be delayed by a few
+    # minutes during high-load periods on GitHub's side; that's normal.
+    - cron: "30 18 * * *"
+  workflow_dispatch: {} # lets you trigger a run manually from the Actions tab, for testing
+
+permissions:
+  contents: write
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run daily solver
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npm run run
+
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name "daily-leetcode-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add solutions/ data/ README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: daily leetcode solution $(date -u +%Y-%m-%d)"
+            git push
+          fi
